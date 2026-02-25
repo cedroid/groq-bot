@@ -1,6 +1,6 @@
 # groq-bot
 
-A RAG-powered WhatsApp auto-reply bot that runs entirely on your Android phone via Termux — no server, no cloud hosting, no monthly fees.
+A RAG-powered WhatsApp auto-reply bot that runs entirely on your Android phone via Termux - no server, no cloud hosting, no monthly fees.
 
 ```
  WhatsApp
@@ -25,13 +25,13 @@ A RAG-powered WhatsApp auto-reply bot that runs entirely on your Android phone v
 
 ## Features
 
-- **Zero heavy dependencies** — pure-Python TF-IDF retrieval, no `numpy` or `sentence-transformers`; compiles on ARM without issues
-- **Conversation memory** — per-sender session history with configurable TTL and turn limit; the bot remembers context across messages
-- **Stays silent when it should** — relevance threshold prevents the bot from replying when no document matches the question
-- **Response cache** — repeated questions skip the Groq API call entirely
-- **Permanent public URL** — optional named Cloudflare tunnel so your WhatsAuto webhook URL never changes between restarts
-- **Fully self-installing** — `bot start` installs Python packages, cloudflared, and termux-api automatically on first run, skipping anything already present
-- **Wake lock** — acquires an Android wake lock on start so the bot keeps running when the screen is off
+- **Zero heavy dependencies** - pure-Python TF-IDF retrieval, no `numpy` or `sentence-transformers`; compiles on ARM without issues
+- **Conversation memory** - per-sender session history with configurable TTL and turn limit; the bot remembers context across messages
+- **Stays silent when it should** - relevance threshold prevents the bot from replying when no document matches the question
+- **Response cache** - repeated questions skip the Groq API call entirely
+- **Permanent public URL** - optional named Cloudflare tunnel so your WhatsAuto webhook URL never changes between restarts
+- **Fully self-installing** - `bot start` installs Python packages, cloudflared, and termux-api automatically on first run, skipping anything already present
+- **Wake lock** - acquires an Android wake lock on start so the bot keeps running when the screen is off
 
 ---
 
@@ -53,15 +53,16 @@ A RAG-powered WhatsApp auto-reply bot that runs entirely on your Android phone v
 **1. Download the files into Termux**
 
 ```bash
-mkdir -p ~/groq-bot
-# copy bot.py and bot.sh into ~/groq-bot/
-chmod +x ~/groq-bot/bot.sh
+pkg install git
+git clone https://github.com/cedroid/groq-bot.git
+cd groq-bot
+chmod +x bot.sh
 ```
 
 **2. Install the `bot` command**
 
 ```bash
-bash ~/groq-bot/bot.sh
+bash bot.sh
 ```
 
 This copies the script to your `$PATH` as `bot` and exits. All dependencies are installed automatically on first `bot start`.
