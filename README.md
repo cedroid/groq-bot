@@ -40,11 +40,11 @@ A RAG-powered WhatsApp auto-reply bot that runs entirely on your Android phone v
 | Requirement | Notes |
 |---|---|
 | [Termux](https://f-droid.org/packages/com.termux/) | Install from **F-Droid**, not Google Play (the Play version is outdated) |
-| [Termux:API app](https://f-droid.org/packages/com.termux.api/) | Free companion app — required for wake lock. Install manually from F-Droid or [Google Play](https://play.google.com/store/apps/details?id=com.termux.api) |
+| [Termux:API app](https://f-droid.org/packages/com.termux.api/) | Free companion app - required for wake lock. Install manually from F-Droid or [Google Play](https://play.google.com/store/apps/details?id=com.termux.api) |
 | [WhatsAuto](https://play.google.com/store/apps/details?id=com.guibais.whatsauto) | Or any app that can POST incoming WhatsApp messages to a webhook |
 | [Groq API key](https://console.groq.com) | Free tier is sufficient |
 
-> `bot.sh` automatically installs all **Termux packages** and **Python dependencies** on first run. The only thing you need to install manually is the **Termux:API Android app** — Android does not allow apps to install other apps programmatically.
+> `bot.sh` automatically installs all **Termux packages** and **Python dependencies** on first run. The only thing you need to install manually is the **Termux:API Android app** - Android does not allow apps to install other apps programmatically.
 
 ---
 
@@ -79,7 +79,7 @@ bot config
 
 **5. Add your knowledge base**
 
-Drop `.txt` files into `~/groq-bot/docs/` — these are the documents the bot will use to answer questions.
+Drop `.txt` files into `~/groq-bot/docs/` - these are the documents the bot will use to answer questions.
 
 ```bash
 bot reindex
@@ -149,7 +149,7 @@ The bot responds with:
 { "reply": "the response text" }
 ```
 
-When `reply` is an empty string, WhatsAuto sends nothing — this happens when the question scores below the relevance threshold and the bot decides to stay silent.
+When `reply` is an empty string, WhatsAuto sends nothing - this happens when the question scores below the relevance threshold and the bot decides to stay silent.
 
 ---
 
@@ -171,7 +171,7 @@ After setup, `bot start` always uses the same hostname — no further changes to
 
 ## Knowledge Base
 
-The bot answers questions exclusively from the `.txt` files in `~/groq-bot/docs/`. It will not fabricate answers — if no document is relevant enough, it stays silent.
+The bot answers questions exclusively from the `.txt` files in `~/groq-bot/docs/`. It will not fabricate answers - if no document is relevant enough, it stays silent.
 
 ```
 ~/groq-bot/docs/
@@ -208,7 +208,7 @@ Run `bot config` to edit settings interactively, or edit `~/groq-bot/config.json
 | `top_k` | `5` | Number of document chunks retrieved per query |
 | `chunk_words` | `400` | Words per document chunk |
 | `chunk_overlap` | `100` | Word overlap between consecutive chunks |
-| `system_prompt` | *(see bot.py)* | The LLM system prompt — customise the bot's persona here |
+| `system_prompt` | *(see bot.py)* | The LLM system prompt - customise the bot's persona here |
 
 Environment variables override `config.json` and are useful for scripting:
 
@@ -295,4 +295,4 @@ Run `bot tunnel-setup` once to configure a named Cloudflare tunnel with a perman
 
 ## License
 
-MIT — do whatever you want with it.
+MIT - do whatever you want with it.
